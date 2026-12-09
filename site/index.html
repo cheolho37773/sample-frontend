@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sample</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem}</style>
+</head>
+<body>
+  <h1>sample-frontend</h1>
+  <p>u-server 배포 흐름 검증용 정적 페이지입니다.</p>
+  <p><button id="b">백엔드 호출 (/api/hello)</button></p>
+  <pre id="out"></pre>
+  <script>
+    document.getElementById('b').onclick = async () => {
+      const r = await fetch('/api/hello');
+      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    };
+  </script>
+</body>
+</html>
